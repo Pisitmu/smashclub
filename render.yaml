@@ -9,3 +9,7 @@ services:
     envVars:
       - key: DATABASE_URL
         sync: false
+      - key: GOOGLE_APPS_SCRIPT_URL
+        sync: false
+      - key: ORGANIZER_REQUEST_TOKEN
+        sync: false

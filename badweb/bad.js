@@ -45,6 +45,12 @@
     'ส่งคำขอเป็นผู้จัด': 'Request organizer access',
     'ยังไม่ได้ส่งคำขอ กดปุ่มเพื่อส่งให้ผู้ดูแลตรวจสอบ': 'No request sent yet. Submit one for admin review.',
     'ส่งคำขอแล้ว รอผู้ดูแลตรวจสอบ': 'Request submitted. Waiting for admin review.',
+    'มีคำขอแล้ว รอผู้ดูแลตรวจสอบ หากต้องการส่งแจ้งเตือนใน Google Sheet อีกครั้ง ให้กดปุ่มด้านล่าง': 'Your request is pending admin review. Use the button below to retry the Google Sheets notification if needed.',
+    'ส่งแจ้งเตือนอีกครั้ง': 'Retry notification',
+    'ส่งแจ้งเตือนใน Google Sheet แล้ว': 'Google Sheets notification sent.',
+    'บันทึกคำขอแล้ว แต่ยังไม่ได้ตั้งค่า Google Sheet บนเซิร์ฟเวอร์ กรุณาแจ้งผู้ดูแลระบบ': 'Your request was saved, but Google Sheets is not configured on the server. Please contact the site administrator.',
+    'บันทึกคำขอแล้ว แต่ URL ของ Google Sheet ต้องใช้ HTTPS': 'Your request was saved, but the Google Sheets URL must use HTTPS.',
+    'บันทึกคำขอแล้ว แต่ส่งแจ้งเตือน Google Sheet ไม่สำเร็จ กรุณากดปุ่มเพื่อลองอีกครั้ง': 'Your request was saved, but the Google Sheets notification failed. Use the button to retry.',
     'บัญชีนี้ได้รับสิทธิ์ผู้จัดแล้ว สามารถเข้าสู่ระบบผู้จัดได้': 'This account is now an organizer. You can log in as an organizer.',
     'ส่งคำขอเป็นผู้จัดแล้ว': 'Organizer access request submitted.',
     'บัญชีนี้ได้รับสิทธิ์ผู้จัดแล้ว': 'This account already has organizer access.',
@@ -1001,10 +1007,13 @@
     const message = currentUser.role === 'organizer'
       ? 'บัญชีนี้ได้รับสิทธิ์ผู้จัดแล้ว สามารถเข้าสู่ระบบผู้จัดได้'
       : organizerRequestStatus === 'pending'
-        ? 'ส่งคำขอแล้ว รอผู้ดูแลตรวจสอบ'
+        ? 'มีคำขอแล้ว รอผู้ดูแลตรวจสอบ หากต้องการส่งแจ้งเตือนใน Google Sheet อีกครั้ง ให้กดปุ่มด้านล่าง'
         : 'ยังไม่ได้ส่งคำขอ กดปุ่มเพื่อส่งให้ผู้ดูแลตรวจสอบ';
     setText(status, message);
-    form.hidden = currentUser.role === 'organizer' || organizerRequestStatus === 'pending';
+    form.hidden = currentUser.role === 'organizer';
+    setText(form.querySelector('button'), organizerRequestStatus === 'pending'
+      ? 'ส่งแจ้งเตือนอีกครั้ง'
+      : 'ส่งคำขอเป็นผู้จัด');
   }
 
   async function submitOrganizerRequest(event) {
@@ -1016,8 +1025,12 @@
       const result = await api('/api/organizer-request', { method: 'POST', body: {} });
       organizerRequestStatus = result.status;
       renderOrganizerRequest();
-      announce('ส่งคำขอเป็นผู้จัดแล้ว');
+      announce(result.created ? 'ส่งคำขอเป็นผู้จัดแล้ว' : 'ส่งแจ้งเตือนใน Google Sheet แล้ว');
     } catch (error) {
+      if (error.status === 502 || error.status === 503) {
+        organizerRequestStatus = 'pending';
+        renderOrganizerRequest();
+      }
       announce(error.message);
     } finally {
       if (button) button.disabled = false;
