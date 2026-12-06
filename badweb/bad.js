@@ -45,12 +45,6 @@
     'ส่งคำขอเป็นผู้จัด': 'Request organizer access',
     'ยังไม่ได้ส่งคำขอ กดปุ่มเพื่อส่งให้ผู้ดูแลตรวจสอบ': 'No request sent yet. Submit one for admin review.',
     'ส่งคำขอแล้ว รอผู้ดูแลตรวจสอบ': 'Request submitted. Waiting for admin review.',
-    'มีคำขอแล้ว รอผู้ดูแลตรวจสอบ หากต้องการส่งแจ้งเตือนใน Google Sheet อีกครั้ง ให้กดปุ่มด้านล่าง': 'Your request is pending admin review. Use the button below to retry the Google Sheets notification if needed.',
-    'ส่งแจ้งเตือนอีกครั้ง': 'Retry notification',
-    'ส่งแจ้งเตือนใน Google Sheet แล้ว': 'Google Sheets notification sent.',
-    'บันทึกคำขอแล้ว แต่ยังไม่ได้ตั้งค่า Google Sheet บนเซิร์ฟเวอร์ กรุณาแจ้งผู้ดูแลระบบ': 'Your request was saved, but Google Sheets is not configured on the server. Please contact the site administrator.',
-    'บันทึกคำขอแล้ว แต่ URL ของ Google Sheet ต้องใช้ HTTPS': 'Your request was saved, but the Google Sheets URL must use HTTPS.',
-    'บันทึกคำขอแล้ว แต่ส่งแจ้งเตือน Google Sheet ไม่สำเร็จ กรุณากดปุ่มเพื่อลองอีกครั้ง': 'Your request was saved, but the Google Sheets notification failed. Use the button to retry.',
     'บัญชีนี้ได้รับสิทธิ์ผู้จัดแล้ว สามารถเข้าสู่ระบบผู้จัดได้': 'This account is now an organizer. You can log in as an organizer.',
     'ส่งคำขอเป็นผู้จัดแล้ว': 'Organizer access request submitted.',
     'บัญชีนี้ได้รับสิทธิ์ผู้จัดแล้ว': 'This account already has organizer access.',
@@ -59,7 +53,7 @@
     'กรองก๊วน': 'Filter games', 'ALL GAMES': 'ALL GAMES', 'เข้าร่วมและเช็คอินด้วยบัญชีของคุณ · เช็คอินเมื่อมาถึงสนาม ·': 'Join and check in with your account · Check in when you arrive ·',
     'ไปตั้งค่าโปรไฟล์': 'Set up your profile', 'ยังไม่มีก๊วนในหมวดนี้': 'No games in this category yet', 'สร้างก๊วนใหม่ ↗': 'Create a game ↗',
     'ลงชื่อแล้ว · เช็คอินเมื่อมาถึงสนาม': 'Joined · Check in when you arrive', 'รับเชิญ': 'GUEST', 'ฝากเพิ่มชื่อเพื่อนเข้าก๊วน': 'Add a friend to this game',
-    'ชื่อเพื่อน': 'Friend’s name', 'เพิ่มเพื่อนเข้าคิว': 'Add friend to queue', 'เพื่อนจะเข้าคิวเป็นผู้เล่นรับเชิญ และให้ผู้จัดเช็คอินเมื่อมาถึง': 'Your friend joins as a guest. The organizer can check them in when they arrive.',
+    'ชื่อเพื่อน': 'Friends name', 'เพิ่มเพื่อนเข้าคิว': 'Add friend to queue', 'เพื่อนจะเข้าคิวเป็นผู้เล่นรับเชิญ และให้ผู้จัดเช็คอินเมื่อมาถึง': 'Your friend joins as a guest. The organizer can check them in when they arrive.',
     'เช็คอิน →': 'Check in →', 'เข้าร่วม ↗': 'Join ↗', 'ลงชื่อแล้ว ✓': 'Joined ✓', 'ยังไม่มีก๊วน': 'No games yet',
     'มาถึงแล้ว?': 'ARRIVED?', 'เช็คอินเลย': 'CHECK IN', 'เลือกก๊วนที่ลงชื่อไว้ แล้วแตะปุ่มเช็คอิน บัญชีที่เข้าสู่ระบบจะถูกใช้ยืนยันตัวผู้เล่น': 'Choose a game you joined and check in. Your signed-in account confirms your player identity.',
     'เลือกก๊วนที่มาถึง': 'Choose your game', 'แตะยืนยันเช็คอิน': 'Confirm check-in', 'รอผู้จัดเรียกลงสนาม': 'Wait for the organizer to assign a court',
@@ -310,7 +304,7 @@
     decor.className = 'court-atmosphere';
     if ((location.pathname.split('/').pop() || 'bad.html') === 'bad.html') decor.classList.add('login-atmosphere');
     decor.setAttribute('aria-hidden', 'true');
-    decor.innerHTML = '<svg class="ambient-court" viewBox="0 0 360 520" focusable="false"><rect x="20" y="18" width="320" height="484" rx="3"/><path d="M20 82h320M20 438h320M76 18v484M284 18v484M76 82h208M76 438h208M180 18v484"/><circle cx="180" cy="260" r="2"/></svg><span class="shuttle-glow"></span><img class="ambient-shuttle" src="shuttlecock.svg?v=shuttlecock-3" alt="">';
+    decor.innerHTML = '<svg class="ambient-court" viewBox="0 0 360 520" focusable="false"><rect x="20" y="18" width="320" height="484" rx="3"/><path d="M20 82h320M20 438h320M76 18v484M284 18v484M76 82h208M76 438h208M180 18v484"/><circle cx="180" cy="260" r="2"/></svg><span class="shuttle-glow"></span><img class="ambient-shuttle" src="shuttlecock.svg?v=shuttlecock-hero-1" alt="">';
     document.body.prepend(decor);
   }
 
@@ -1007,13 +1001,10 @@
     const message = currentUser.role === 'organizer'
       ? 'บัญชีนี้ได้รับสิทธิ์ผู้จัดแล้ว สามารถเข้าสู่ระบบผู้จัดได้'
       : organizerRequestStatus === 'pending'
-        ? 'มีคำขอแล้ว รอผู้ดูแลตรวจสอบ หากต้องการส่งแจ้งเตือนใน Google Sheet อีกครั้ง ให้กดปุ่มด้านล่าง'
+        ? 'ส่งคำขอแล้ว รอผู้ดูแลตรวจสอบ'
         : 'ยังไม่ได้ส่งคำขอ กดปุ่มเพื่อส่งให้ผู้ดูแลตรวจสอบ';
     setText(status, message);
-    form.hidden = currentUser.role === 'organizer';
-    setText(form.querySelector('button'), organizerRequestStatus === 'pending'
-      ? 'ส่งแจ้งเตือนอีกครั้ง'
-      : 'ส่งคำขอเป็นผู้จัด');
+    form.hidden = currentUser.role === 'organizer' || organizerRequestStatus === 'pending';
   }
 
   async function submitOrganizerRequest(event) {
@@ -1025,12 +1016,8 @@
       const result = await api('/api/organizer-request', { method: 'POST', body: {} });
       organizerRequestStatus = result.status;
       renderOrganizerRequest();
-      announce(result.created ? 'ส่งคำขอเป็นผู้จัดแล้ว' : 'ส่งแจ้งเตือนใน Google Sheet แล้ว');
+      announce('ส่งคำขอเป็นผู้จัดแล้ว');
     } catch (error) {
-      if (error.status === 502 || error.status === 503) {
-        organizerRequestStatus = 'pending';
-        renderOrganizerRequest();
-      }
       announce(error.message);
     } finally {
       if (button) button.disabled = false;
@@ -1239,3 +1226,4 @@
   setPlayerMode(requestedPlayerMode === 'register' ? 'register' : 'login');
   initialize();
 })();
+

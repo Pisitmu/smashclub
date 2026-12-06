@@ -12,18 +12,17 @@ import secrets
 import sqlite3
 import sys
 import time
-import urllib.error
-import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from http import HTTPStatus
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from importlib import import_module
 from pathlib import Path
 from typing import Any
 from urllib.parse import unquote, urlparse
 
 try:
-    import psycopg
+    psycopg = import_module("psycopg")
 except ImportError:
     psycopg = None
 
@@ -31,8 +30,6 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent
 DB_PATH = Path(os.environ.get("SMASH_DB", ROOT / "smashclub.sqlite3"))
 DATABASE_URL = os.environ.get("DATABASE_URL")
-GOOGLE_APPS_SCRIPT_URL = os.environ.get("GOOGLE_APPS_SCRIPT_URL", "").strip()
-ORGANIZER_REQUEST_TOKEN = os.environ.get("ORGANIZER_REQUEST_TOKEN", "")
 PASSWORD_ROUNDS = 310_000
 SESSION_DAYS = 7
 MAX_BODY = 16_384
@@ -723,57 +720,10 @@ class Handler(BaseHTTPRequestHandler):
         result = db.execute(
             "INSERT INTO organizer_requests(user_id,created_at) VALUES(?,?) "
             "ON CONFLICT(user_id) DO NOTHING",
-            (user["id"], datetime.now(timezone.utc).isoformat(timespec="microseconds")),
+            (user["id"], now_iso()),
         )
         db.commit()
-        request = db.execute(
-            "SELECT created_at FROM organizer_requests WHERE user_id=?",
-            (user["id"],),
-        ).fetchone()
-        self.notify_organizer_request(user, request["created_at"])
-        self.json_response(201 if result.rowcount else 200, {
-            "status": "pending",
-            "created": bool(result.rowcount),
-        })
-
-    def notify_organizer_request(self, user: sqlite3.Row, created_at: str) -> None:
-        if not GOOGLE_APPS_SCRIPT_URL or not ORGANIZER_REQUEST_TOKEN:
-            raise APIError(
-                503,
-                "บันทึกคำขอแล้ว แต่ยังไม่ได้ตั้งค่า Google Sheet บนเซิร์ฟเวอร์ กรุณาแจ้งผู้ดูแลระบบ",
-            )
-        script_url = urlparse(GOOGLE_APPS_SCRIPT_URL)
-        if script_url.scheme != "https" or not script_url.netloc:
-            raise APIError(503, "บันทึกคำขอแล้ว แต่ URL ของ Google Sheet ต้องใช้ HTTPS")
-
-        payload = json.dumps({
-            "token": ORGANIZER_REQUEST_TOKEN,
-            "requestId": f"{user['id']}:{created_at}",
-            "requestedAt": created_at,
-            "username": user["username"],
-            "displayName": user["display_name"],
-        }).encode("utf-8")
-        request = urllib.request.Request(
-            GOOGLE_APPS_SCRIPT_URL,
-            data=payload,
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
-        try:
-            with urllib.request.urlopen(request, timeout=10) as response:
-                result = json.loads(response.read(16_384))
-        except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError):
-            self.log_error("Google Sheets organizer request notification failed")
-            raise APIError(
-                502,
-                "บันทึกคำขอแล้ว แต่ส่งแจ้งเตือน Google Sheet ไม่สำเร็จ กรุณากดปุ่มเพื่อลองอีกครั้ง",
-            )
-        if not isinstance(result, dict) or result.get("ok") is not True:
-            self.log_error("Google Sheets organizer request notification was rejected")
-            raise APIError(
-                502,
-                "บันทึกคำขอแล้ว แต่ส่งแจ้งเตือน Google Sheet ไม่สำเร็จ กรุณากดปุ่มเพื่อลองอีกครั้ง",
-            )
+        self.json_response(201 if result.rowcount else 200, {"status": "pending"})
 
     def login(self, db: sqlite3.Connection, data: dict) -> None:
         username = safe_text(data.get("username"), 24).lower()
