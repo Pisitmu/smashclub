@@ -101,6 +101,8 @@ def connect_db() -> sqlite3.Connection | PostgresConnection:
             raise RuntimeError("DATABASE_URL requires psycopg; install requirements.txt")
 
         def row_factory(cursor):
+            if cursor.description is None:
+                return None
             columns = [column.name for column in cursor.description]
             return lambda values: PostgresRow(zip(columns, values))
 
