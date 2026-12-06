@@ -772,7 +772,18 @@ class Handler(BaseHTTPRequestHandler):
             raise APIError(403, "เฉพาะบัญชีผู้จัดเท่านั้นที่สร้างก๊วนได้")
         title = safe_text(data.get("title"), 60)
         venue = safe_text(data.get("venue"), 70)
-        level, days, event_time = data.get("level"), data.get("days"), data.get("time")
+        level, days, event_time = None, data.get("days"), data.get("time")
+levels_input = data.get("levels", data.get("level"))
+if isinstance(levels_input, str):
+    levels_input = [levels_input]
+if not isinstance(levels_input, list) or not levels_input:
+    raise APIError(400, "เลือกระดับเกมอย่างน้อย 1 ระดับ")
+levels = []
+for level in levels_input:
+    if not isinstance(level, str) or level not in LEVELS or level in levels:
+        raise APIError(400, "เลือกระดับเกมไม่ถูกต้อง")
+    levels.append(level)
+level = ", ".join(levels)
         try:
             fee, capacity = int(data.get("fee")), int(data.get("capacity"))
             datetime.strptime(event_time, "%H:%M")
@@ -781,7 +792,7 @@ class Handler(BaseHTTPRequestHandler):
         if not isinstance(days, list) or not days or any(not isinstance(day, str) for day in days) or len(days) != len(set(days)) or any(day not in WEEKDAYS for day in days):
             raise APIError(400, "เลือกวันเล่นอย่างน้อย 1 วัน")
         days = [day for day in WEEKDAYS if day in days]
-        if len(title) < 3 or len(venue) < 3 or level not in LEVELS or fee < 0 or fee > 100000 or not 2 <= capacity <= 100:
+        if len(title) < 3 or len(venue) < 3 or not level or fee < 0 or fee > 100000 or not 2 <= capacity <= 100:
             raise APIError(400, "ข้อมูลก๊วนไม่อยู่ในช่วงที่กำหนด")
         event_id = secrets.token_urlsafe(12)
         db.execute("""INSERT INTO events(id,title,venue,level,event_date,event_days,event_time,fee,capacity,owner_id,next_queue_no,games_finished,created_at)

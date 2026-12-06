@@ -469,7 +469,7 @@
     const root = document.querySelector('#meetups');
     if (!root) return;
     root.replaceChildren();
-    const list = sessions.filter(session => currentFilter === 'ทั้งหมด' || session.level === currentFilter);
+    const list = sessions.filter(session => currentFilter === 'ทั้งหมด' || String(session.level || '').split(/[,\s]+/).includes(currentFilter));
     if (!list.length) {
       const empty = node('div', 'empty');
       empty.append(node('p', '', 'ยังไม่มีก๊วนในหมวดนี้'));
@@ -899,7 +899,7 @@
     if (!data.getAll('days').length) return announce('เลือกวันเล่นอย่างน้อย 1 วัน');
     try {
       const result = await api('/api/events', { method: 'POST', body: {
-        title: data.get('title'), venue: data.get('venue'), level: data.get('level'),
+        title: data.get('title'), venue: data.get('venue'), levels: data.getAll('levels'),
         days: data.getAll('days'), time: data.get('time'), fee: Number(data.get('fee')), capacity: Number(data.get('capacity'))
       } });
       activeSessionId = result.event.id;
