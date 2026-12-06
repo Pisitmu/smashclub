@@ -2053,6 +2053,38 @@ body {
     text-underline-offset: 3px;
 }
 
+.organizer-apply-guide {
+    margin-top: 22px;
+    padding: 18px 20px;
+    border: 1px solid #55482b;
+    border-left: 3px solid var(--gold);
+    background: #1a1a16;
+}
+
+.organizer-apply-guide h2 {
+    margin: 0 0 10px;
+    font-size: 19px;
+}
+
+.organizer-apply-guide ol {
+    display: grid;
+    gap: 7px;
+    margin: 0;
+    padding-left: 22px;
+    color: #d3d0c3;
+    font-size: 12px;
+}
+
+.organizer-apply-guide p {
+    margin: 11px 0 0;
+    color: #c9b77d;
+    font-size: 12px;
+}
+
+.organizer-apply-guide .btn {
+    margin-top: 14px;
+}
+
 .login-notice {
     display: flex;
     gap: 12px;
@@ -2213,15 +2245,32 @@ body {
     margin-top: 14px;
 }
 
-.profile-form, .profile-guide {
+.profile-form, .profile-guide, .organizer-request-panel {
     background: #1a1e18;
     border: 1px solid #3a4134;
     padding: 22px;
 }
 
-.profile-form h2, .profile-guide h2 {
+.organizer-request-panel {
+    margin-top: 14px;
+}
+
+.profile-form h2, .profile-guide h2, .organizer-request-panel h2 {
     font-size: 22px;
     margin: 0 0 15px;
+}
+
+.organizer-request-panel>p:not(.overline) {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.organizer-request-panel .organizer-request-status {
+    color: #c9b77d;
+}
+
+.organizer-request-form {
+    margin-top: 14px;
 }
 
 .profile-form .field {
@@ -2700,7 +2749,7 @@ body {
 }
 
 .card, .form-box, .login-card, .checkin-panel, .court-board, .queue-board,
-.profile-stat, .profile-form, .profile-guide, .how-note {
+.profile-stat, .profile-form, .profile-guide, .organizer-request-panel, .how-note {
     box-shadow: 0 20px 58px rgba(0, 0, 0, .25), inset 0 1px rgba(255, 255, 255, .035);
 }
 
@@ -3237,7 +3286,7 @@ body.is-english .filter {
         grid-template-columns: 1fr;
     }
 
-    .profile-form, .profile-guide {
+    .profile-form, .profile-guide, .organizer-request-panel {
         padding: 17px;
     }
 }

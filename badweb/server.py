@@ -168,6 +168,10 @@ def initialize_db() -> None:
             role TEXT NOT NULL DEFAULT 'player' CHECK(role IN ('player','organizer')),
             created_at TEXT NOT NULL
           );
+          CREATE TABLE IF NOT EXISTS organizer_requests (
+            user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+            created_at TEXT NOT NULL
+          );
           CREATE TABLE IF NOT EXISTS auth_sessions (
             token_hash BLOB PRIMARY KEY,
             csrf_hash BLOB NOT NULL,
@@ -256,6 +260,10 @@ def initialize_postgres_db() -> None:
             password_hash BYTEA NOT NULL,
             level TEXT NOT NULL DEFAULT 'BG',
             role TEXT NOT NULL DEFAULT 'player' CHECK(role IN ('player','organizer')),
+            created_at TEXT NOT NULL
+          );
+          CREATE TABLE IF NOT EXISTS organizer_requests (
+            user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
             created_at TEXT NOT NULL
           );
           CREATE UNIQUE INDEX IF NOT EXISTS users_username_lower ON users(lower(username));
@@ -573,6 +581,13 @@ class Handler(BaseHTTPRequestHandler):
             if path.startswith("/api/"):
                 with connect_db() as db:
                     user = self.current_user(db)
+                    if path == "/api/organizer-request":
+                        request = db.execute(
+                            "SELECT created_at FROM organizer_requests WHERE user_id=?",
+                            (user["id"],),
+                        ).fetchone()
+                        status = "approved" if user["role"] == "organizer" else "pending" if request else "none"
+                        return self.json_response(200, {"status": status})
                     if path == "/api/me":
                         return self.json_response(200, {"user": public_user(db, user)})
                     if path == "/api/events":
@@ -616,6 +631,8 @@ class Handler(BaseHTTPRequestHandler):
                     self.end_headers()
                     self.wfile.write(body)
                     return
+                if path == "/api/organizer-request":
+                    return self.submit_organizer_request(db, user)
                 if path == "/api/profile":
                     return self.update_profile(db, user, data)
                 if path == "/api/events":
@@ -695,6 +712,17 @@ class Handler(BaseHTTPRequestHandler):
         db.commit()
         user = db.execute("SELECT * FROM users WHERE id=?", (user_id,)).fetchone()
         self.json_response(201, {"user": public_user(db, user)}, self.set_auth_cookies(token, csrf))
+
+    def submit_organizer_request(self, db: sqlite3.Connection, user: sqlite3.Row) -> None:
+        if user["role"] != "player":
+            raise APIError(409, "บัญชีนี้ได้รับสิทธิ์ผู้จัดแล้ว")
+        result = db.execute(
+            "INSERT INTO organizer_requests(user_id,created_at) VALUES(?,?) "
+            "ON CONFLICT(user_id) DO NOTHING",
+            (user["id"], now_iso()),
+        )
+        db.commit()
+        self.json_response(201 if result.rowcount else 200, {"status": "pending"})
 
     def login(self, db: sqlite3.Connection, data: dict) -> None:
         username = safe_text(data.get("username"), 24).lower()

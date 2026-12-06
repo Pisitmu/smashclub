@@ -4,6 +4,7 @@
   const LEVELS = new Set(['BG', 'N', 'S-', 'S', 'S+', 'P-', 'P+']);
   const LEVEL_ORDER = ['BG', 'N', 'S-', 'S', 'S+', 'P-', 'P+'];
   let currentUser = null;
+  let organizerRequestStatus = 'none';
   let sessions = [];
   let currentFilter = 'ทั้งหมด';
   let activeSessionId = '';
@@ -33,6 +34,20 @@
     'สร้างบัญชีผู้เล่น': 'Create player account', 'ชื่อบัญชี': 'Username', 'รหัสผ่าน': 'Password', 'เข้าสู่ระบบผู้เล่น': 'Log in as player',
     'สำหรับผู้จัด': 'For organizers', 'เข้าสู่ระบบบัญชีผู้จัดที่ผู้ดูแลระบบอนุมัติแล้ว': 'Log in with an organizer account approved by an administrator.',
     'ชื่อบัญชีผู้จัด': 'Organizer username', 'เข้าสู่ระบบผู้จัด': 'Log in as organizer', 'บัญชีผู้จัดสร้างหรืออนุมัติโดยผู้ดูแลเท่านั้น': 'Organizer accounts are created or approved by an administrator.',
+    'อยากเป็นผู้จัด? ส่งคำขอในเว็บได้เลย': 'Want to become an organizer? Apply right here.',
+    'สร้างบัญชีผู้เล่น หรือเข้าสู่ระบบด้วยบัญชีเดิม': 'Create a player account or sign in with your existing one.',
+    'เปิดเมนูโปรไฟล์ แล้วกดส่งคำขอเป็นผู้จัด': 'Open Profile and send an organizer access request.',
+    'รอผู้ดูแลตรวจสอบ เมื่ออนุมัติแล้ว ให้เข้าสู่ระบบผู้จัดด้วยบัญชีเดิม': 'Wait for admin review. Once approved, log in as an organizer with the same account.',
+    'ไม่ต้องสร้างบัญชีใหม่หรือส่งรหัสผ่านให้ใคร': 'No need to create another account or share your password.',
+    'สมัครบัญชีผู้เล่น ↗': 'Create a player account ↗',
+    'ขอสิทธิ์ผู้จัด': 'Request organizer access',
+    'ส่งคำขอให้ผู้ดูแลตรวจสอบ คำขอผูกกับบัญชีนี้และไม่ต้องกรอกรหัสผ่าน': 'Send your request for admin review. It is linked to this account; no password is needed.',
+    'ส่งคำขอเป็นผู้จัด': 'Request organizer access',
+    'ยังไม่ได้ส่งคำขอ กดปุ่มเพื่อส่งให้ผู้ดูแลตรวจสอบ': 'No request sent yet. Submit one for admin review.',
+    'ส่งคำขอแล้ว รอผู้ดูแลตรวจสอบ': 'Request submitted. Waiting for admin review.',
+    'บัญชีนี้ได้รับสิทธิ์ผู้จัดแล้ว สามารถเข้าสู่ระบบผู้จัดได้': 'This account is now an organizer. You can log in as an organizer.',
+    'ส่งคำขอเป็นผู้จัดแล้ว': 'Organizer access request submitted.',
+    'บัญชีนี้ได้รับสิทธิ์ผู้จัดแล้ว': 'This account already has organizer access.',
     'บัญชีของคุณ': 'Your account', 'ชื่อบัญชีและชื่อแสดงต้องไม่ซ้ำกัน รหัสผ่านถูกแฮชบนเซิร์ฟเวอร์และไม่เก็บในเบราว์เซอร์ ไม่ต้องใช้ชื่อจริงหรือข้อมูลติดต่อ บัญชีช่วยแยกผู้ใช้งานในแอป แต่ระบบนี้ยังไม่ได้ยืนยันตัวบุคคลในชีวิตจริง': 'Your username and display name must be unique. Passwords are securely hashed on the server and never stored in your browser. You do not need to use your real name or contact details. Accounts distinguish app users but do not verify real-world identity.',
     'ก๊วนกำลังหาคน': 'GAMES LOOKING FOR PLAYERS', 'มาแจม': 'JOIN THE RALLY', 'เลือกเกมที่เข้ากับระดับและเวลาของคุณ เช็กสนามกับค่าส่วนกลางก่อนกดเข้าร่วม': 'Find a game that fits your level and schedule. Check the venue and fee before joining.',
     'กรองก๊วน': 'Filter games', 'ALL GAMES': 'ALL GAMES', 'เข้าร่วมและเช็คอินด้วยบัญชีของคุณ · เช็คอินเมื่อมาถึงสนาม ·': 'Join and check in with your account · Check in when you arrive ·',
@@ -401,6 +416,11 @@
     currentUser = result.user;
   }
 
+  async function refreshOrganizerRequest() {
+    const result = await api('/api/organizer-request');
+    organizerRequestStatus = result.status;
+  }
+
   async function refreshEvents() {
     const result = await api('/api/events');
     sessions = result.events;
@@ -409,7 +429,9 @@
   }
 
   async function refreshApp() {
-    await Promise.all([refreshUser(), refreshEvents()]);
+    const requests = [refreshUser(), refreshEvents()];
+    if (document.querySelector('#organizer-request-panel')) requests.push(refreshOrganizerRequest());
+    await Promise.all(requests);
     document.querySelectorAll('[data-organizer-only]').forEach(element => {
       element.hidden = currentUser?.role !== 'organizer';
     });
@@ -909,6 +931,7 @@
     setText(document.querySelector('#profile-skill-label'), user.level);
     setText(document.querySelector('#profile-welcome'), `สวัสดี ${user.displayName}`);
     setText(document.querySelector('#profile-handle'), `บัญชี @${user.username} · ${user.role === 'organizer' ? 'ผู้จัด' : 'ผู้เล่น'}`);
+    renderOrganizerRequest();
 
     const groupSelect = document.querySelector('#profile-group-select');
     const joinButton = document.querySelector('#profile-join-button');
@@ -968,6 +991,36 @@
       }
       queueSelect.disabled = !joined.length;
       renderProfileQueue(activeProfileQueueSessionId, user);
+    }
+  }
+
+  function renderOrganizerRequest() {
+    const status = document.querySelector('#organizer-request-status');
+    const form = document.querySelector('#organizer-request-form');
+    if (!status || !form || !currentUser) return;
+    const message = currentUser.role === 'organizer'
+      ? 'บัญชีนี้ได้รับสิทธิ์ผู้จัดแล้ว สามารถเข้าสู่ระบบผู้จัดได้'
+      : organizerRequestStatus === 'pending'
+        ? 'ส่งคำขอแล้ว รอผู้ดูแลตรวจสอบ'
+        : 'ยังไม่ได้ส่งคำขอ กดปุ่มเพื่อส่งให้ผู้ดูแลตรวจสอบ';
+    setText(status, message);
+    form.hidden = currentUser.role === 'organizer' || organizerRequestStatus === 'pending';
+  }
+
+  async function submitOrganizerRequest(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const button = form.querySelector('button');
+    if (button) button.disabled = true;
+    try {
+      const result = await api('/api/organizer-request', { method: 'POST', body: {} });
+      organizerRequestStatus = result.status;
+      renderOrganizerRequest();
+      announce('ส่งคำขอเป็นผู้จัดแล้ว');
+    } catch (error) {
+      announce(error.message);
+    } finally {
+      if (button) button.disabled = false;
     }
   }
 
@@ -1077,6 +1130,14 @@
     });
   }
 
+  function mountOrganizerRequestPanel() {
+    const template = document.querySelector('#organizer-request-template');
+    const queue = document.querySelector('.profile-queue');
+    if (!template || !queue) return;
+    queue.before(template.content.cloneNode(true));
+    translateStatic(document.querySelector('#organizer-request-panel'));
+  }
+
   async function logout() {
     try {
       await api('/api/logout', { method: 'POST', body: {} });
@@ -1122,6 +1183,8 @@
     }
   }
 
+  mountOrganizerRequestPanel();
+  document.querySelector('#organizer-request-form')?.addEventListener('submit', submitOrganizerRequest);
   document.querySelectorAll('.filter').forEach(button => button.addEventListener('click', () => {
     document.querySelector('.filter.active')?.classList.remove('active');
     button.classList.add('active');
