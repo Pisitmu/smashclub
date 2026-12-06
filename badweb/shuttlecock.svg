@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 380" fill="none" role="img" aria-labelledby="title">
+  <title id="title">SMASH CLUB badminton shuttlecock</title>
+  <defs>
+    <linearGradient id="cork" x1="111" y1="12" x2="194" y2="82" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fffef6"/>
+      <stop offset=".5" stop-color="#ece8d9"/>
+      <stop offset="1" stop-color="#aaa58f"/>
+    </linearGradient>
+    <linearGradient id="skirt" x1="51" y1="99" x2="246" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fffef1"/>
+      <stop offset=".45" stop-color="#e8e4cf"/>
+      <stop offset="1" stop-color="#bcae7d"/>
+    </linearGradient>
+    <linearGradient id="goldEdge" x1="64" y1="286" x2="251" y2="303" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#947338"/>
+      <stop offset=".5" stop-color="#f2d778"/>
+      <stop offset="1" stop-color="#987744"/>
+    </linearGradient>
+    <linearGradient id="featherRim" x1="30" y1="220" x2="270" y2="308" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff9d9" stop-opacity=".08"/>
+      <stop offset=".48" stop-color="#fffbe8" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#ffeaa1" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="corkShine" x1="115" y1="3" x2="164" y2="74" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".96"/>
+      <stop offset=".45" stop-color="#fff" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#d6c69a" stop-opacity=".06"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0" cy="0" r="1" gradientTransform="matrix(0 175 -137 0 150 166)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f4d678" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#f4d678" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-35%" y="-25%" width="170%" height="170%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="8"/>
+      <feOffset dy="12"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".24"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="featherSkirt">
+      <path d="M119 72c-15 39-61 119-95 205 38 31 81 47 126 48 45-1 88-17 126-48-34-86-80-166-95-205h-62Z"/>
+    </clipPath>
+  </defs>
+  <ellipse cx="150" cy="184" fill="url(#halo)" rx="137" ry="175"/>
+  <g filter="url(#shadow)">
+    <path d="M119 72c-15 39-61 119-95 205 38 31 81 47 126 48 45-1 88-17 126-48-34-86-80-166-95-205h-62Z" fill="url(#skirt)" stroke="#f5f0da" stroke-width="3"/>
+    <g clip-path="url(#featherSkirt)" stroke-linecap="round">
+      <path d="M143 82 39 277m108-194L56 292m52-211 11 241m-3-241 31 243m-1-244 52 243m-47-242 85 211m-72-214 105 197" stroke="#fffdf2" stroke-opacity=".95" stroke-width="5"/>
+      <path d="m135 87-78 178m91-177-48 213m62-213-16 224m28-222 18 218m-76-219 38 220m-64-217 5 210m110-201-49 209m70-187-79 194" stroke="#b7aa7c" stroke-opacity=".46" stroke-width="1.6"/>
+      <path d="m35 278 115 46 115-46m-221-11 106 45 106-45m-197-13 91 39 91-39" stroke="#d5c99e" stroke-opacity=".42" stroke-width="1.2"/>
+    </g>
+    <path d="M25 277c38 31 80 47 125 48 45-1 87-17 125-48" stroke="url(#goldEdge)" stroke-width="5"/>
+    <path d="M38 274c34 21 72 33 112 34 40-1 78-13 112-34" stroke="url(#featherRim)" stroke-width="2"/>
+    <path d="m44 284 106 34 106-34" stroke="#fff4c7" stroke-opacity=".28" stroke-width="1.2"/>
+    <path d="m61 247 89 48 89-48m-74-147 19 187m-39-187-1 187m40-184 42 174m-82-174-39 174" stroke="#fff9df" stroke-opacity=".2" stroke-width="1"/>
+    <path d="M116 67h68l10 17c-26 10-62 10-88 0l10-17Z" fill="#e6dcc0" stroke="#fff9e6" stroke-width="2"/>
+    <ellipse cx="150" cy="68" fill="#ddd4bb" stroke="#f8f2dc" stroke-width="3" rx="39" ry="9"/>
+    <path d="M113 37c0-20 16-36 37-36s37 16 37 36v23c0 8-16 14-37 14s-37-6-37-14V37Z" fill="url(#cork)" stroke="#fffef7" stroke-width="3"/>
+    <ellipse cx="150" cy="37" fill="#fffef8" fill-opacity=".9" rx="37" ry="35"/>
+    <path d="M115 37c0-18 15-33 35-35-13 9-19 22-18 41 1 13 8 23 16 29-18-2-33-9-33-15V37Z" fill="url(#corkShine)"/>
+    <path d="M122 49c11 9 45 12 61 1" stroke="#bdb69f" stroke-opacity=".75" stroke-width="2"/>
+    <ellipse cx="150" cy="70" fill="#f3d578" fill-opacity=".65" rx="27" ry="4"/>
+    <path d="M128 16c7-8 19-12 29-10" stroke="#fff" stroke-linecap="round" stroke-opacity=".92" stroke-width="4"/>
+  </g>
+</svg>
