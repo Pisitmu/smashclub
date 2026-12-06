@@ -3790,7 +3790,7 @@ body {
     }
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 850px) {
     body {
         padding-left: 0;
     }
@@ -3906,6 +3906,26 @@ body {
 
     .nav .brand {
         font-size: 19px;
+    }
+}
+
+@media (min-width: 851px) and (max-width: 1000px) {
+    .hero-grid,
+    .form-layout,
+    .login-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .meetups {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .form-copy {
+        position: static;
+    }
+
+    .form-copy .large-mark {
+        display: none;
     }
 }
 
