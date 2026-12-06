@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Small same-origin SMASH CLUB server (Python standard library only)."""
 from __future__ import annotations
 
@@ -773,17 +773,17 @@ class Handler(BaseHTTPRequestHandler):
         title = safe_text(data.get("title"), 60)
         venue = safe_text(data.get("venue"), 70)
         level, days, event_time = None, data.get("days"), data.get("time")
-levels_input = data.get("levels", data.get("level"))
-if isinstance(levels_input, str):
-    levels_input = [levels_input]
-if not isinstance(levels_input, list) or not levels_input:
-    raise APIError(400, "เลือกระดับเกมอย่างน้อย 1 ระดับ")
-levels = []
-for level in levels_input:
-    if not isinstance(level, str) or level not in LEVELS or level in levels:
-        raise APIError(400, "เลือกระดับเกมไม่ถูกต้อง")
-    levels.append(level)
-level = ", ".join(levels)
+        levels_input = data.get("levels", data.get("level"))
+        if isinstance(levels_input, str):
+            levels_input = [levels_input]
+        if not isinstance(levels_input, list) or not levels_input:
+            raise APIError(400, "เลือกระดับเกมอย่างน้อย 1 ระดับ")
+        levels = []
+        for level_item in levels_input:
+            if not isinstance(level_item, str) or level_item not in LEVELS or level_item in levels:
+                raise APIError(400, "เลือกระดับเกมไม่ถูกต้อง")
+            levels.append(level_item)
+        level = ", ".join(levels)
         try:
             fee, capacity = int(data.get("fee")), int(data.get("capacity"))
             datetime.strptime(event_time, "%H:%M")
