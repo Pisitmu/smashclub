@@ -795,9 +795,12 @@ class Handler(BaseHTTPRequestHandler):
         if len(title) < 3 or len(venue) < 3 or not level or fee < 0 or fee > 100000 or not 2 <= capacity <= 100:
             raise APIError(400, "ข้อมูลก๊วนไม่อยู่ในช่วงที่กำหนด")
         event_id = secrets.token_urlsafe(12)
-        db.execute("""INSERT INTO events(id,title,venue,level,event_date,event_days,event_time,fee,capacity,owner_id,next_queue_no,games_finished,created_at)
-            VALUES(?,?,?,?,?,?,?,?,?,?,2,0,?)""", (event_id,title,venue,level,"",json.dumps(days, ensure_ascii=False),event_time,fee,capacity,user["id"],now_iso()))
-        db.execute("INSERT INTO attendees(event_id,user_id,queue_no) VALUES(?,?,1)", (event_id,user["id"]))
+        db.execute(
+            """INSERT INTO events(id,title,venue,level,event_date,event_days,event_time,fee,capacity,owner_id,next_queue_no,games_finished,created_at)
+            VALUES(?,?,?,?,?,?,?,?,?,?,2,0,?)""",
+            (event_id, title, venue, level, "", json.dumps(days, ensure_ascii=False), event_time, fee, capacity, user["id"], now_iso()),
+        )
+        db.execute("INSERT INTO attendees(event_id,user_id,queue_no) VALUES(?,?,1)", (event_id, user["id"]))        
         db.commit()
         event = self.get_event(db, event_id)
         self.json_response(201, {"event": self.event_json(db,event,include_skill=True)})
