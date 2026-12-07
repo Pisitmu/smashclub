@@ -1,18 +1,52 @@
+
 <!doctype html>
 <html lang="th">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#111410">
-  <title>??????????? | SMASH CLUB</title>
-  <meta name="description" content="??????????? SMASH CLUB ???????????????????? ??????? ?????????????">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>เข้าสู่ระบบ | SMASH CLUB</title>
+  <meta name="description" content="เข้าสู่ระบบ SMASH CLUB ชุมชนแบดมินตันสำหรับผู้เล่นและผู้จัดก๊วน">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="bad.css?v=ui-premium-1">
   <script src="bad.js?v=organizer-request-1" defer></script>
 </head>
+
 <body>
   <div class="topline"></div>
-  <nav class="nav wrap" aria-label="????????"><a class="brand" href="bad.html"><span class="brand-mark">S</span><span>SMASH<em> CLUB</em></span></a><input class="menu-checkbox" id="menu-toggle" type="checkbox" checked aria-label="Toggle main menu" aria-controls="site-menu"><label class="menu-toggle" for="menu-toggle" aria-hidden="true"><span></span><span></span><span></span></label><div class="menu-panel" id="site-menu"><div class="links"><a href="groups.html">??????????????</a><a href="checkin.html">???????</a><a href="profile.html">???????</a><a href="create.html" data-organizer-only hidden>?????????</a><a href="organizer.html">??????/?????</a><a href="how.html">??????????</a></div><div class="nav-cta"><span>BADMINTON COMMUNITY</span><a class="btn" href="?mode=login#login-options">???????????</a></div></div></nav>
+
+  <nav class="nav wrap" aria-label="เมนูหลัก">
+    <a class="brand" href="bad.html">
+      <span class="brand-mark">S</span>
+      <span>SMASH<em> CLUB</em></span>
+    </a>
+
+    <input class="menu-checkbox" id="menu-toggle" type="checkbox" checked aria-label="เปิดเมนู" aria-controls="site-menu">
+    <label class="menu-toggle" for="menu-toggle" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </label>
+
+    <div class="menu-panel" id="site-menu">
+      <div class="links">
+        <a href="groups.html">ก๊วนแบดมินตัน</a>
+        <a href="checkin.html">เช็คอิน</a>
+        <a href="profile.html">โปรไฟล์</a>
+        <a href="create.html" data-organizer-only hidden>สร้างก๊วน</a>
+        <a href="organizer.html">จัดการก๊วน/คิว</a>
+        <a href="how.html">วิธีใช้งาน</a>
+      </div>
+
+      <div class="nav-cta">
+        <span>BADMINTON COMMUNITY</span>
+        <a class="btn" href="?mode=login#login-options">เข้าสู่ระบบ</a>
+      </div>
+    </div>
+  </nav>
+
   <main class="login-main" id="top">
     <div class="hero-shuttle" aria-hidden="true">
       <div class="hero-shuttle-halo"></div>
@@ -25,56 +59,167 @@
       <span class="hero-spark hero-spark-c"></span>
       <span class="hero-spark hero-spark-d"></span>
     </div>
+
     <div class="wrap login-wrap hero-layout">
       <div class="hero-copy">
         <header class="login-heading">
           <p class="kicker">WELCOME TO SMASH CLUB</p>
-          <h1>??????????<br><span>??????????????</span></h1>
-          <p>??????????? ??????? ??????????? ????????????????????????? ???????????????????????????????????</p>
+          <h1>สนุกกับแบดมินตัน<br><span>ไปด้วยกันกับเรา</span></h1>
+          <p>ค้นหาก๊วนแบดมินตัน พบปะเพื่อนใหม่ จัดการคิวและเข้าร่วมกิจกรรมได้ง่าย ๆ ในที่เดียว</p>
+
           <div class="hero-pill-row">
-            <span class="hero-pill">?? ?????????</span>
-            <span class="hero-pill">? ???????????</span>
-            <span class="hero-pill">?? ?????????</span>
+            <span class="hero-pill">🏸 เล่นแบดมินตัน</span>
+            <span class="hero-pill">⚡ จัดการคิว</span>
+            <span class="hero-pill">🤝 พบเพื่อนใหม่</span>
           </div>
         </header>
-        <section class="login-grid" id="login-options" aria-label="??????????????????????">
-          <article class="login-card player-login"><div class="role-top"><span class="role-icon">01</span><span class="role-label">PLAYER ACCOUNT</span></div><h2>?????????????</h2><p>??????????????????? ?????????????????????????????????????????????</p><div class="login-switch" role="tablist" aria-label="????????????????"><button class="mode-button" type="button" data-player-mode="register" aria-selected="false">???????????</button><button class="mode-button active" type="button" data-player-mode="login" aria-selected="true">???????????</button></div><form id="player-register-form" hidden><div class="field"><label for="player-register-username">?????????? (??????????)</label><input id="player-register-username" name="username" autocomplete="username" minlength="4" maxlength="24" pattern="[A-Za-z0-9_]+" placeholder="???? smash_player" required></div><div class="field"><label for="player-register-display">????????????????? (??????????)</label><input id="player-register-display" name="displayName" autocomplete="nickname" minlength="2" maxlength="24" placeholder="?????????????????????" required></div><div class="field"><label for="player-register-password">???????? (????????? 10 ???)</label><input id="player-register-password" name="password" type="password" autocomplete="new-password" minlength="10" maxlength="128" required></div><div class="field"><label for="player-register-level">???????????????????</label><select id="player-register-level" name="level"><option selected>BG</option><option>N</option><option>S-</option><option>S</option><option>S+</option><option>P-</option><option>P+</option></select></div><button class="btn" type="submit">????????????????? <span>?</span></button></form><form id="player-login-form"><div class="field"><label for="player-login-username">??????????</label><input id="player-login-username" name="username" autocomplete="username" minlength="4" maxlength="24" required></div><div class="field"><label for="player-login-password">????????</label><input id="player-login-password" name="password" type="password" autocomplete="current-password" required></div><button class="btn" type="submit">?????????????????? <span>?</span></button></form></article>
-          <article class="login-card organizer-login"><div class="role-top"><span class="role-icon">02</span><span class="role-label">ORGANIZER ACCOUNT</span></div><h2>????????????</h2><p>???????????????????????????????????? ????????? ???????????????</p><form id="login-organizer-form"><div class="field"><label for="organizer-username">????????????????</label><input id="organizer-username" name="username" autocomplete="username" minlength="4" maxlength="24" required></div><div class="field"><label for="organizer-password">????????</label><input id="organizer-password" name="password" type="password" autocomplete="current-password" required></div><button class="btn gold-outline" type="submit">????????????????? <span>?</span></button></form><p class="login-secondary">??????????????????????????????????????????</p></article>
+
+        <section class="login-grid" id="login-options" aria-label="ตัวเลือกเข้าสู่ระบบ">
+
+          <article class="login-card player-login">
+            <div class="role-top">
+              <span class="role-icon">01</span>
+              <span class="role-label">PLAYER ACCOUNT</span>
+            </div>
+
+            <h2>บัญชีผู้เล่น</h2>
+            <p>สมัครสมาชิกหรือเข้าสู่ระบบเพื่อเข้าร่วมก๊วนแบดมินตัน</p>
+
+            <div class="login-switch" role="tablist" aria-label="เลือกรูปแบบบัญชี">
+              <button class="mode-button" type="button" data-player-mode="register" aria-selected="false">สมัครสมาชิก</button>
+              <button class="mode-button active" type="button" data-player-mode="login" aria-selected="true">เข้าสู่ระบบ</button>
+            </div>
+
+            <form id="player-register-form" hidden>
+              <div class="field">
+                <label for="player-register-username">ชื่อผู้ใช้ (ภาษาอังกฤษ)</label>
+                <input id="player-register-username" name="username" autocomplete="username" minlength="4" maxlength="24" pattern="[A-Za-z0-9_]+" placeholder="เช่น smash_player" required>
+              </div>
+
+              <div class="field">
+                <label for="player-register-display">ชื่อที่แสดงในระบบ</label>
+                <input id="player-register-display" name="displayName" autocomplete="nickname" minlength="2" maxlength="24" placeholder="กรอกชื่อที่ต้องการแสดง" required>
+              </div>
+
+              <div class="field">
+                <label for="player-register-password">รหัสผ่าน (อย่างน้อย 10 ตัว)</label>
+                <input id="player-register-password" name="password" type="password" autocomplete="new-password" minlength="10" maxlength="128" required>
+              </div>
+
+              <div class="field">
+                <label for="player-register-level">ระดับฝีมือ</label>
+                <select id="player-register-level" name="level">
+                  <option selected>BG</option>
+                  <option>N</option>
+                  <option>S-</option>
+                  <option>S</option>
+                  <option>S+</option>
+                  <option>P-</option>
+                  <option>P+</option>
+                </select>
+              </div>
+
+              <button class="btn" type="submit">สมัครสมาชิก <span>→</span></button>
+            </form>
+
+            <form id="player-login-form">
+              <div class="field">
+                <label for="player-login-username">ชื่อผู้ใช้</label>
+                <input id="player-login-username" name="username" autocomplete="username" minlength="4" maxlength="24" required>
+              </div>
+
+              <div class="field">
+                <label for="player-login-password">รหัสผ่าน</label>
+                <input id="player-login-password" name="password" type="password" autocomplete="current-password" required>
+              </div>
+
+              <button class="btn" type="submit">เข้าสู่ระบบผู้เล่น <span>→</span></button>
+            </form>
+          </article>
+
+          <article class="login-card organizer-login">
+            <div class="role-top">
+              <span class="role-icon">02</span>
+              <span class="role-label">ORGANIZER ACCOUNT</span>
+            </div>
+
+            <h2>บัญชีผู้จัดก๊วน</h2>
+            <p>เข้าสู่ระบบเพื่อสร้างก๊วน จัดการผู้เล่น และบริหารคิวสนาม</p>
+
+            <form id="login-organizer-form">
+              <div class="field">
+                <label for="organizer-username">ชื่อผู้ใช้ผู้จัด</label>
+                <input id="organizer-username" name="username" autocomplete="username" minlength="4" maxlength="24" required>
+              </div>
+
+              <div class="field">
+                <label for="organizer-password">รหัสผ่าน</label>
+                <input id="organizer-password" name="password" type="password" autocomplete="current-password" required>
+              </div>
+
+              <button class="btn gold-outline" type="submit">เข้าสู่ระบบผู้จัด <span>→</span></button>
+            </form>
+
+            <p class="login-secondary">สำหรับผู้ที่มีบัญชีผู้จัดก๊วนแล้วเท่านั้น</p>
+          </article>
+
         </section>
+
         <aside class="organizer-apply-guide" aria-labelledby="organizer-apply-heading">
-          <h2 id="organizer-apply-heading">??????????????? ???????????????</h2>
+          <h2 id="organizer-apply-heading">ต้องการเป็นผู้จัดก๊วน?</h2>
           <ol>
-            <li>????????????????? ????????????????????????????</li>
-            <li>??????????????? ???????????????????????</li>
-            <li>???????????????? ?????????????????????????????????????????????????</li>
+            <li>สมัครสมาชิกด้วยบัญชีผู้เล่นก่อน</li>
+            <li>ส่งคำขอสมัครเป็นผู้จัดก๊วน</li>
+            <li>รอผู้ดูแลตรวจสอบและอนุมัติคำขอ</li>
           </ol>
-          <p>???????????????????????? ???????????????</p>
-          <a class="btn gold-outline" href="?mode=register#login-options">????????????????? ?</a>
+          <p>เมื่อได้รับอนุมัติแล้วจึงจะสามารถใช้งานระบบผู้จัดได้</p>
+          <a class="btn gold-outline" href="?mode=register#login-options">สมัครสมาชิก →</a>
         </aside>
-        <aside class="login-notice"><b>???????????</b><span>???????????????????????????????????? ?????????????????????????????????????????????????? ?????????????????????????????????? ?????????????????????????????????? ??????????????????????????????????</span></aside>
-        <div class="login-links"><a href="how.html">??????????</a></div>
+
+        <aside class="login-notice">
+          <b>ข้อควรทราบ</b>
+          <span>กรุณาใช้บัญชีของตนเองและเก็บรักษารหัสผ่านไว้เป็นความลับ หากยังไม่มีบัญชีผู้เล่นสามารถสมัครสมาชิกได้จากช่องด้านซ้าย</span>
+        </aside>
+
+        <div class="login-links">
+          <a href="how.html">ดูวิธีใช้งานเว็บไซต์</a>
+        </div>
       </div>
-      <aside class="hero-showcase" aria-label="????????????????????????????">
+
+      <aside class="hero-showcase" aria-label="ภาพแสดงบรรยากาศแบดมินตัน">
         <div class="hero-showcase-card">
           <p class="hero-showcase-kicker">BADMINTON COMMUNITY</p>
+
           <div class="hero-showcase-stage">
             <div class="hero-stage-net"></div>
             <div class="hero-stage-court"></div>
             <div class="hero-stage-glow"></div>
-            <img class="hero-stage-shuttle" src="shuttlecock.svg?v=shuttlecock-hero-2" alt="???????????? SMASH CLUB" width="320" height="400" decoding="async">
+            <img class="hero-stage-shuttle" src="shuttlecock.svg?v=shuttlecock-hero-2" alt="ลูกแบดมินตัน SMASH CLUB" width="320" height="400" decoding="async">
             <div class="hero-stage-float hero-stage-float-a">SMASH</div>
             <div class="hero-stage-float hero-stage-float-b">READY</div>
           </div>
+
           <div class="hero-showcase-stats">
-            <div><b>???????</b><span>???????????</span></div>
-            <div><b>???????</b><span>??????????</span></div>
-            <div><b>???????</b><span>???????????</span></div>
+            <div><b>PLAY</b><span>ร่วมเล่นด้วยกัน</span></div>
+            <div><b>MEET</b><span>พบเพื่อนใหม่</span></div>
+            <div><b>SMASH</b><span>สนุกกับทุกเกม</span></div>
           </div>
         </div>
       </aside>
     </div>
   </main>
-  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="bad.html"><span class="brand-mark">S</span><span>SMASH<em> CLUB</em></span></a><span>BADMINTON COMMUNITY ? PLAY HARD, HAVE FUN</span><span>??????????????????????????</span></div></footer>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="bad.html">
+        <span class="brand-mark">S</span>
+        <span>SMASH<em> CLUB</em></span>
+      </a>
+      <span>BADMINTON COMMUNITY • PLAY HARD, HAVE FUN</span>
+      <span>ชุมชนคนรักกีฬาแบดมินตัน</span>
+    </div>
+  </footer>
+
   <div class="toast" id="toast" role="status"></div>
 </body>
 </html>

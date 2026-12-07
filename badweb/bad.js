@@ -162,7 +162,44 @@
     'คำขอไม่สำเร็จ': 'Request failed', 'ติดต่อเซิร์ฟเวอร์ไม่ได้ ตรวจว่าเซิร์ฟเวอร์กำลังทำงาน แล้วลองโหลดหน้านี้อีกครั้ง': 'Cannot reach the server. Check that it is running, then reload this page.',
     'เซสชันหมดอายุหรือยังไม่ได้เข้าสู่ระบบ กรุณาเข้าสู่ระบบด้วยบัญชีของคุณก่อน': 'Your session expired or you are not signed in. Please log in with your account.',
     'เข้าสู่ระบบเพื่อดูโปรไฟล์': 'Log in to view your profile', 'กลับไปหน้าเข้าสู่ระบบ ↗': 'Back to login ↗', 'ไปหน้าเข้าสู่ระบบ ↗': 'Go to login ↗'
-  };
+  ,
+    // LOGIN PAGE
+    'ก๊วนแบดมินตัน': 'Badminton Games',
+    'จัดการก๊วน/คิว': 'Manage Games / Queue',
+    'สนุกกับแบดมินตัน': 'Enjoy Badminton',
+    'ไปด้วยกันกับเรา': 'Join Us',
+    'ค้นหาก๊วนแบดมินตัน พบปะเพื่อนใหม่ จัดการคิวและเข้าร่วมกิจกรรมได้ง่าย ๆ ในที่เดียว': 'Find badminton games, meet new friends, manage queues and join activities in one place.',
+    '🏸 เล่นแบดมินตัน': '🏸 Play Badminton',
+    '⚡ จัดการคิว': '⚡ Manage Queue',
+    '🤝 พบเพื่อนใหม่': '🤝 Meet New Friends',
+    'บัญชีผู้เล่น': 'Player Account',
+    'สมัครสมาชิก': 'Register',
+    'เข้าสู่ระบบ': 'Log In',
+    'ชื่อผู้ใช้ (ภาษาอังกฤษ)': 'Username (English only)',
+    'ชื่อที่แสดงในระบบ': 'Display Name',
+    'กรอกชื่อที่ต้องการแสดง': 'Enter your display name',
+    'รหัสผ่าน (อย่างน้อย 10 ตัว)': 'Password (at least 10 characters)',
+    'ระดับฝีมือ': 'Playing Level',
+    'เข้าสู่ระบบผู้เล่น': 'Log In as Player',
+    'บัญชีผู้จัดก๊วน': 'Organizer Account',
+    'เข้าสู่ระบบผู้จัด': 'Log In as Organizer',
+    'ชื่อผู้ใช้ผู้จัด': 'Organizer Username',
+    'สำหรับผู้ที่มีบัญชีผู้จัดก๊วนแล้วเท่านั้น': 'For approved organizers only',
+    'ต้องการเป็นผู้จัดก๊วน?': 'Want to become an Organizer?',
+    'สมัครสมาชิกด้วยบัญชีผู้เล่นก่อน': 'Register a player account first',
+    'ส่งคำขอสมัครเป็นผู้จัดก๊วน': 'Submit an organizer access request',
+    'รอผู้ดูแลตรวจสอบและอนุมัติคำขอ': 'Wait for administrator approval',
+    'เมื่อได้รับอนุมัติแล้วจึงจะสามารถใช้งานระบบผู้จัดได้': 'You can use organizer features after approval.',
+    'กรุณาใช้บัญชีของตนเองและเก็บรักษารหัสผ่านไว้เป็นความลับ หากยังไม่มีบัญชีผู้เล่นสามารถสมัครสมาชิกได้จากช่องด้านซ้าย': 'Use your own account and keep your password private. If you do not have an account, register using the form on the left.',
+    'ดูวิธีใช้งานเว็บไซต์': 'How to Use This Website',
+    'ชุมชนคนรักกีฬาแบดมินตัน': 'Badminton Community',
+    'ชื่อผู้ใช้': 'Username',
+    'ชื่อที่แสดงในระบบ': 'Display Name',
+    'กรอกชื่อที่ต้องการแสดง': 'Enter your display name',
+    'ชื่อผู้ใช้ (ภาษาอังกฤษ)': 'Username (English only)',
+    'ชื่อเล่นเฉพาะของคุณ': 'Choose your display name',
+    'BADMINTON COMMUNITY • PLAY HARD, HAVE FUN': 'BADMINTON COMMUNITY • PLAY HARD, HAVE FUN'
+};
 
   const WEEKDAY_EN = { 'จันทร์':'Mon', 'อังคาร':'Tue', 'พุธ':'Wed', 'พฤหัสบดี':'Thu', 'ศุกร์':'Fri', 'เสาร์':'Sat', 'อาทิตย์':'Sun' };
 
