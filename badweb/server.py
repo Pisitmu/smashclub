@@ -785,18 +785,18 @@ class Handler(BaseHTTPRequestHandler):
             levels.append(level_item)
         level = ", ".join(levels)
         try:
-            fee, capacity = int(data.get("fee")), int(data.get("capacity"))
-            datetime.strptime(event_time, "%H:%M")
+             fee, capacity = int(data.get("fee")), int(data.get("capacity"))
+             datetime.strptime(event_time, "%H:%M")
         except (TypeError, ValueError):
-            raise APIError(400, "ตรวจเวลาและตัวเลขอีกครั้ง")
+             raise APIError(400, "ตรวจเวลาและตัวเลขอีกครั้ง")
         if not isinstance(days, list) or not days or any(not isinstance(day, str) for day in days) or len(days) != len(set(days)) or any(day not in WEEKDAYS for day in days):
-            raise APIError(400, "เลือกวันเล่นอย่างน้อย 1 วัน")
+             raise APIError(400, "เลือกวันเล่นอย่างน้อย 1 วัน")
         days = [day for day in WEEKDAYS if day in days]
         if len(title) < 3 or len(venue) < 3 or not level or fee < 0 or fee > 100000 or not 2 <= capacity <= 100:
-            raise APIError(400, "ข้อมูลก๊วนไม่อยู่ในช่วงที่กำหนด")
+             raise APIError(400, "ข้อมูลก๊วนไม่อยู่ในช่วงที่กำหนด")
         event_id = secrets.token_urlsafe(12)
         db.execute("""INSERT INTO events(id,title,venue,level,event_date,event_days,event_time,fee,capacity,owner_id,next_queue_no,games_finished,created_at)
-          VALUES(?,?,?,?,?,?,?,?,?,?,2,0,?)""", (event_id,title,venue,level,"",json.dumps(days, ensure_ascii=False),event_time,fee,capacity,user["id"],now_iso()))
+            VALUES(?,?,?,?,?,?,?,?,?,?,2,0,?)""", (event_id,title,venue,level,"",json.dumps(days, ensure_ascii=False),event_time,fee,capacity,user["id"],now_iso()))
         db.execute("INSERT INTO attendees(event_id,user_id,queue_no) VALUES(?,?,1)", (event_id,user["id"]))
         db.commit()
         event = self.get_event(db, event_id)
